@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>pizza</title>
+
+    <style>
+        body {
+            background: black;
+            color: red;
+            font-family: monospace;
+            text-align: center;
+        }
+
+        /* Center video */
+        video {
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* Glitch effect */
+        .glitch {
+            position: relative;
+            font-size: 22px;
+            animation: flicker 2s infinite;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .glitch::before {
+            color: #0ff;
+            z-index: -1;
+            animation: glitchTop 1s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            color: #f0f;
+            z-index: -2;
+            animation: glitchBottom 1s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchTop {
+            0% { clip-path: inset(0 0 80% 0); }
+            100% { clip-path: inset(0 0 10% 0); }
+        }
+
+        @keyframes glitchBottom {
+            0% { clip-path: inset(80% 0 0 0); }
+            100% { clip-path: inset(10% 0 0 0); }
+        }
+
+        /* Flicker effect */
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0.2;
+            }
+        }
+
+        /* Fade in text */
+        .hidden {
+            opacity: 0;
+            transition: opacity 2s;
+        }
+
+        .show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2> get Rickrolled...😂</h2>
+    <hr>
+
+    <video autoplay loop width="750">
+        <source src="rickroll.mp4" type="video/mp4">
+    </video>
+
+    <p id="text" class="glitch hidden"
+       data-text="You are reading this so.How did you make it here?. Someone sent you this link or told u about it didnt they… and youre curious mind still decided to trust them anyway, no second thoughts, no hesitation,and here u are... no one will ever escape the rickrolls...">
+       So you made it here. Someone sent you this link… and you still trusted them. That was your first mistake.
+    </p>
+
+    <script>
+        // Delay before showing text (slow reveal)
+        setTimeout(() => {
+            document.getElementById("text").classList.add("show");
+        }, 2000);
+    </script>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <a href="https://google.com">
+        <h3>
+            you may go..... for now. im coming for you another time..
+        </h3>
+    </a>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <a href="https://www.youtube.com/watch?v=xvFZjo5PgG0">
+        <h3>
+            why are you still here reading this.. i said u may Leave..
+        </h3>
+    </a>
+</body>
+</html>
